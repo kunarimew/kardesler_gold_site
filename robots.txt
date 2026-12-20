@@ -1,0 +1,7 @@
+# Kardeşler Gold Kuyumculuk
+# Arama motorları ve yapay zekâ arama botları dahil herkese açık.
+User-agent: *
+Allow: /
+Disallow: /_kaynak/
+
+Sitemap: https://kunarimew.github.io/kardesler_gold_site/sitemap.xml
