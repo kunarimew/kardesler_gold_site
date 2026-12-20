@@ -246,9 +246,16 @@
     burger.setAttribute("aria-expanded", open);
     burger.setAttribute("aria-label", open ? "Menüyü kapat" : "Menüyü aç");
     nav.classList.toggle("is-open", open);
+    document.body.classList.toggle("menu-acik", open);
   });
+  const closeMenu = () => {
+    burger.setAttribute("aria-expanded", "false"); burger.setAttribute("aria-label", "Menüyü aç");
+    nav.classList.remove("is-open"); document.body.classList.remove("menu-acik");
+  };
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("is-open")) { closeMenu(); burger.focus(); } });
+  matchMedia("(min-width: 900px)").addEventListener("change", (e) => { if (e.matches) closeMenu(); });
   nav.addEventListener("click", (e) => {
-    if (e.target.closest("a")) { burger.setAttribute("aria-expanded", "false"); nav.classList.remove("is-open"); }
+    if (e.target.closest("a")) closeMenu();
   });
   const bar = $("#bar");
   const onScroll = () => bar.classList.toggle("is-solid", scrollY > 40);

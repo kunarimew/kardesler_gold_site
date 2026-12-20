@@ -535,3 +535,54 @@ body { --dock-h: 96px; }
 /* ---------- Instagram başlığı ---------- */
 #ig-baslik { display: flex; align-items: center; gap: .32em; }
 .ig-ico { width: .78em; height: .78em; flex: none; fill: var(--gold); }
+
+/* ---------- Mobil düzeltmeler (2026-12-21) ---------- */
+/* .bar'daki backdrop-filter, sabit konumlu menünün referansını çubuğun kendisine çeviriyor; menü çubuğun hemen altından başlasın. */
+@media (max-width: 899px) {
+  .nav.is-open {
+    position: absolute; top: 100%; left: 0; right: 0;
+    height: calc(100dvh - var(--ticker-h) - var(--bar-h));
+    overflow-y: auto; overscroll-behavior: contain;
+    padding: 4px var(--pad) calc(32px + env(safe-area-inset-bottom));
+    border-top: 1px solid rgba(214,178,106,.22);
+  }
+  .nav.is-open a { display: flex; align-items: center; min-height: 64px; padding: 0; }
+  body.menu-acik { overflow: hidden; }
+  body.menu-acik .wa, body.menu-acik .dock { visibility: hidden; }
+}
+/* Küçük telefonlar (320–370px): taşmayı önle */
+@media (max-width: 370px) {
+  :root { --pad: 16px; }
+  .bar { gap: 6px; padding-inline: 12px; }
+  .brand { gap: 8px; }
+  .brand__simge { height: 22px; }
+  .brand__name { font-size: 18px; }
+  .brand__name small { font-size: 12px; }
+  .bar__call, .burger { width: 42px; height: 42px; }
+  .rates .name { white-space: normal; font-size: 16px; }
+  .rates tr.is-key .name { font-size: 18px; }
+  .rates td { font-size: 15px; }
+  .rates tr.is-key .sell { font-size: 16px; }
+  .rates td + td, .rates th + th { padding-left: 8px; }
+}
+.visit__phone { padding-block: 8px; }
+/* Elmas simgesi küçük ekranlarda da görünsün */
+@media (max-width: 380px) {
+  .brand img.brand__simge { display: block; height: 20px; }
+}
+@media (max-width: 340px) {
+  .brand img.brand__simge { height: 16px; }
+  .brand__name { font-size: 16.5px; }
+}
+/* WhatsApp: telefonda biraz küçük, içeriği daha az kapatsın */
+@media (max-width: 899px) {
+  .wa { right: 12px; width: 54px; height: 54px; }
+  .wa svg { width: 30px; height: 30px; }
+}
+/* Menü alt bilgi: sadece mobil menüde */
+.nav__alt { display: none; }
+@media (max-width: 899px) {
+  .nav.is-open .nav__alt { display: grid; gap: 14px; margin-top: auto; padding-top: 28px; }
+  .nav__alt address { font: 500 16px/1.5 var(--sans); font-style: normal; color: var(--ivory-dim); }
+  .nav.is-open .nav__alt .btn { min-height: 54px; font: 600 17px/1 var(--sans); border-bottom: 0; }
+}
