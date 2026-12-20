@@ -255,7 +255,8 @@
   addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("is-open")) { closeMenu(); burger.focus(); } });
   matchMedia("(min-width: 900px)").addEventListener("change", (e) => { if (e.matches) closeMenu(); });
   nav.addEventListener("click", (e) => {
-    if (e.target.closest("a")) closeMenu();
+    /* Bir başlığa ya da menünün boş alanına dokununca menü kapanır */
+    closeMenu();
   });
   const bar = $("#bar");
   const onScroll = () => bar.classList.toggle("is-solid", scrollY > 40);
